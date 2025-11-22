@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "237111698078",
+    "project_id": "se7ty-2e5d6",
+    "storage_bucket": "se7ty-2e5d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:237111698078:android:a85637f14025807521d18f",
+        "android_client_info": {
+          "package_name": "com.Depi.se7ty"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNg6UXNbDI2kLjvjzlOi0DkIZ61lFtxNI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
