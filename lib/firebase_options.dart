@@ -2,7 +2,7 @@
 // ignore_for_file: type=lint
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+    show defaultTargetPlatform, TargetPlatform;
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
@@ -16,18 +16,11 @@ import 'package:flutter/foundation.dart'
 /// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
-    if (kIsWeb) {
-      return web;
-    }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
         return ios;
-      case TargetPlatform.macOS:
-        return macos;
-      case TargetPlatform.windows:
-        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -39,16 +32,6 @@ class DefaultFirebaseOptions {
         );
     }
   }
-
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDyB6QnmAjpmLPd02Cr-2ZZNfAXKA-hRns',
-    appId: '1:237111698078:web:5a306caf211bb13f21d18f',
-    messagingSenderId: '237111698078',
-    projectId: 'se7ty-2e5d6',
-    authDomain: 'se7ty-2e5d6.firebaseapp.com',
-    storageBucket: 'se7ty-2e5d6.firebasestorage.app',
-    measurementId: 'G-ETZYQCHRCR',
-  );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBNg6UXNbDI2kLjvjzlOi0DkIZ61lFtxNI',
@@ -65,24 +48,5 @@ class DefaultFirebaseOptions {
     projectId: 'se7ty-2e5d6',
     storageBucket: 'se7ty-2e5d6.firebasestorage.app',
     iosBundleId: 'com.Depi.se7ty',
-  );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyC6nmHvANBz99s09Ue-eGNW9byjHRQwe_4',
-    appId: '1:237111698078:ios:24585c2c605a182721d18f',
-    messagingSenderId: '237111698078',
-    projectId: 'se7ty-2e5d6',
-    storageBucket: 'se7ty-2e5d6.firebasestorage.app',
-    iosBundleId: 'com.Depi.se7ty',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyDyB6QnmAjpmLPd02Cr-2ZZNfAXKA-hRns',
-    appId: '1:237111698078:web:20f4381ba29438f421d18f',
-    messagingSenderId: '237111698078',
-    projectId: 'se7ty-2e5d6',
-    authDomain: 'se7ty-2e5d6.firebaseapp.com',
-    storageBucket: 'se7ty-2e5d6.firebasestorage.app',
-    measurementId: 'G-VTNNMG4S26',
   );
 }

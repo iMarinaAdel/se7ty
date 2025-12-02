@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:se7ety/features/auth/data/models/user_type_enum.dart';
+import 'package:se7ety/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:se7ety/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:se7ety/features/auth/presentation/pages/register/doctor_registration_screen.dart';
 import 'package:se7ety/features/auth/presentation/pages/register/register_screen.dart';
@@ -38,17 +40,30 @@ class Routes {
       ),
       GoRoute(
         path: login,
-        builder: (context, state) =>
-            LoginScreen(userType: state.extra as UserTypeEnum),
+        builder: (context, state) => BlocProvider(
+          create: (BuildContext context) {
+            return AuthBloc();
+          },
+          child: LoginScreen(userType: state.extra as UserTypeEnum),
+        ),
       ),
       GoRoute(
         path: register,
-        builder: (context, state) =>
-            RegisterScreen(userType: state.extra as UserTypeEnum),
+        builder: (context, state) => BlocProvider(
+          create: (BuildContext context) {
+            return AuthBloc();
+          },
+          child: RegisterScreen(userType: state.extra as UserTypeEnum),
+        ),
       ),
       GoRoute(
         path: doctorRegistration,
-        builder: (context, state) => DoctorRegistrationScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (BuildContext context) {
+            return AuthBloc();
+          },
+          child: DoctorRegistrationScreen(),
+        ),
       ),
 
       //     GoRoute(

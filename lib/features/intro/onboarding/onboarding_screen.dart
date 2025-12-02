@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:se7ety/core/components/buttons/main_button.dart';
 import 'package:se7ety/core/routes/navigations.dart';
 import 'package:se7ety/core/routes/routes.dart';
+import 'package:se7ety/core/services/local/shared_pref.dart';
 import 'package:se7ety/core/utils/app_colors.dart';
 import 'package:se7ety/core/utils/text_styles.dart';
 import 'package:se7ety/features/intro/onboarding/onbaoding_model.dart';
@@ -30,6 +31,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: currentPage < 2
                 ? TextButton(
                     onPressed: () {
+                      SharedPref.isOnBoardingShown(true);
                       pushWithReplacement(context, Routes.welcome);
                     },
                     child: Text("تخطي", style: TextStyles.title),
@@ -106,6 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     MainButton(
                       text: "هيا بنا",
                       onPressed: () {
+                        SharedPref.isOnBoardingShown(true);
                         pushWithReplacement(context, Routes.welcome);
                       },
                       width: 100,

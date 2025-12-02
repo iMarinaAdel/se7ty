@@ -38,6 +38,7 @@ class AppThemes {
     ),
     datePickerTheme: DatePickerThemeData(backgroundColor: Colors.white),
     inputDecorationTheme: InputDecorationTheme(
+      
       filled: true,
       fillColor: AppColors.accentColor,
       prefixIconColor: AppColors.primaryColor,
